@@ -1,79 +1,121 @@
 using UnityEngine;
-using System.Collections;
-
+[RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
-    private float horizontal;
-    private float speed = 8f;
-    private float jumpingPower = 16f;
+
+    private Rigidbody2D rb;
+    private Animator anim;
+
+    public Collider2D[] enemyColliders;
+    [Header("Player Details")]
+    [SerializeField] private float moveSpeed = 8f;
+    [SerializeField] private float jumpingForce = 16f;
+    private bool canMove = true;
+    private bool canJump = true;
+    private float xInput;
     private bool isFacingRight = true;
 
-    private Collider2D platformCollider;
+    [Header("Attack Details")]
+    [SerializeField] private float attackRadius;
+    [SerializeField] private Transform attackPoint;
+    [SerializeField] private LayerMask whatIsEnemy;
 
-    [Header("Player Details")]
-    [SerializeField] private Rigidbody2D rb;
-    [SerializeField] private Animator anim;
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private LayerMask groundLayer;
+    [Header("Collision Details")]
+    [SerializeField] private LayerMask whatIsGround;
+    [SerializeField] private float groundCheckDistance;
+    private bool isGrounded;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody2D>();
+        anim = GetComponentInChildren<Animator>();
+
+    }
 
     void Update()
     {
         HandleAnim();
-        horizontal = Input.GetAxisRaw("Horizontal");
-        HandleJump();
-        Flip();
-
+        HandleInput();
+        HandleMovement();
+        HandleCollision();
+        HandleFlip();
     }
 
-    private void FixedUpdate()
+    public void DamageEnemies()
     {
-        rb.linearVelocity = new Vector2(horizontal * speed, rb.linearVelocity.y);
+        enemyColliders = Physics2D.OverlapCircleAll(attackPoint.position, attackRadius, whatIsEnemy);
+    }
+
+    public void EnableMovementAndJump(bool result)
+    {
+        canMove = result;
+        canJump = result;
     }
 
     private void HandleAnim()
     {
         anim.SetFloat("xVelocity", rb.linearVelocity.x);
         anim.SetFloat("yVelocity", rb.linearVelocity.y);
-        anim.SetBool("isGrounded", IsGrounded());
-
-        if (Input.GetKeyDown(KeyCode.U) && IsGrounded())
-        {
-            //anim.SetTrigger("attemptAttack");
-            StartCoroutine(AttackDash());
-        }
+        anim.SetBool("isGrounded", isGrounded);
     }
 
-    private bool IsGrounded()
+    private void HandleMovement()
     {
-        return Physics2D.OverlapCircle(groundCheck.position, 0.2f, groundLayer);
+        if(canMove)
+            rb.linearVelocity = new Vector2(xInput * moveSpeed, rb.linearVelocity.y);
     }
 
-    private void HandleJump()
+    private void HandleInput()
     {
-        if (Input.GetKeyDown(KeyCode.Space) && IsGrounded() && rb.linearVelocity.x == 0 )
-        {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingPower);
-        }
+        xInput = Input.GetAxisRaw("Horizontal");
 
-        if (Input.GetKeyDown(KeyCode.Space) && rb.linearVelocity.y > 0f)
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
+            Jump();
+
+        if (Input.GetKeyDown(KeyCode.U) && isGrounded)
+            AttempToAttack();
+
+    }
+
+    private void HandleFlip()
+    {
+        if (rb.linearVelocity.x > 0 && isFacingRight == false)
+            Flip();
+        else if (rb.linearVelocity.x < 0 && isFacingRight == true)
+            Flip();
+    }
+
+    private void AttempToAttack()
+    {
+        if(isGrounded)
         {
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, rb.linearVelocity.y * 0.5f);
+            anim.SetTrigger("attemptAttack");
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
+            
+    }
+    private void Jump()
+    {
+        if (isGrounded && canJump)
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingForce);
     }
 
     private void Flip()
     {
-        if (isFacingRight && horizontal < 0f || !isFacingRight && horizontal > 0f)
-        {
-            isFacingRight = !isFacingRight;
-            Vector3 localScale = transform.localScale;
-            localScale.x *= -1f;
-            transform.localScale = localScale;
-        }
+        transform.Rotate(0f, 180f, 0f);
+        isFacingRight = !isFacingRight;
     }
 
-    private IEnumerator AttackDash()
+    private void HandleCollision()
     {
-        Flip();
+        isGrounded = Physics2D.Raycast(transform.position, Vector2.down, groundCheckDistance, whatIsGround);
     }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawLine(transform.position, transform.position + new Vector3(0, -groundCheckDistance));
+        Gizmos.DrawWireSphere(transform.position, attackRadius);
+    }
+
+
 }
