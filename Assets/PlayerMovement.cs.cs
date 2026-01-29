@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : MonoBehaviour
 {
@@ -20,6 +21,15 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform attackPoint;
     [SerializeField] private LayerMask whatIsEnemy;
 
+    [Header("Dash Attack Details")]
+    [SerializeField] private float dashForce = 25f;
+    [SerializeField] private float dashDuration = 0.3f;
+    [SerializeField] private float dashCooldown = 1f;
+    [SerializeField] private TrailRenderer dashTrail;
+    [SerializeField] private float jumpAttackDuration = 0.5f;
+    private float dashCooldownTimer;
+    private bool isDashing;
+
     [Header("Collision Details")]
     [SerializeField] private LayerMask whatIsGround;
     [SerializeField] private float groundCheckDistance;
@@ -39,6 +49,7 @@ public class PlayerMovement : MonoBehaviour
         HandleMovement();
         HandleCollision();
         HandleFlip();
+        UpdateDashCooldown();
     }
 
     public void DamageEnemies()
@@ -75,6 +86,11 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.U) && isGrounded)
             AttempToAttack();
 
+        if (Input.GetKeyDown(KeyCode.U) && !isGrounded)
+            AttemptJumpAttack();
+
+        if (Input.GetKeyDown(KeyCode.LeftShift) && dashCooldownTimer <= 0 && !isDashing)
+            StartDash();
     }
 
     private void HandleFlip()
@@ -87,12 +103,72 @@ public class PlayerMovement : MonoBehaviour
 
     private void AttempToAttack()
     {
-        if(isGrounded)
+        if (isGrounded)
         {
-            anim.SetTrigger("attemptAttack");
+            anim.SetTrigger("isAttacking");
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
-            
+
+    }
+
+    private void AttemptJumpAttack()
+    {
+        if (!isGrounded)
+        {
+            StartCoroutine(JumpAttack());
+        }
+    }
+
+    private IEnumerator JumpAttack()
+    {
+        canMove = false;
+        anim.SetTrigger("isJumpAttack");
+        DamageEnemies();
+
+        yield return new WaitForSeconds(jumpAttackDuration);
+
+        canMove = true;
+    }
+
+
+
+    private void StartDash()
+    {
+        StartCoroutine(DashAttack());
+    }
+
+    private IEnumerator DashAttack()
+    {
+        isDashing = true;
+        canMove = false;
+        anim.SetTrigger("isDashAttack");
+
+        if (dashTrail != null)
+            dashTrail.enabled = true;
+
+        float dashDirection = isFacingRight ? 1f : -1f;
+        float elapsedTime = 0f;
+
+        while (elapsedTime < dashDuration)
+        {
+            rb.linearVelocity = new Vector2(dashDirection * dashForce, 0);
+            DamageEnemies();
+            elapsedTime += Time.deltaTime;
+            yield return null;
+        }
+
+        if (dashTrail != null)
+            dashTrail.enabled = false;
+
+        isDashing = false;
+        canMove = true;
+        dashCooldownTimer = dashCooldown;
+    }
+
+    private void UpdateDashCooldown()
+    {
+        if (dashCooldownTimer > 0)
+            dashCooldownTimer -= Time.deltaTime;
     }
     private void Jump()
     {
