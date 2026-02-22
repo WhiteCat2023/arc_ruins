@@ -1,3 +1,7 @@
 ﻿<Solution>
   <Project Path="Assembly-CSharp.csproj" />
+  <Project Path="Assembly-AnimateGraphicMaterials-Editor.csproj" />
+  <Project Path="UnityEditor.UI.csproj" />
+  <Project Path="Assembly-GraphicMaterialOverride.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
 </Solution>
