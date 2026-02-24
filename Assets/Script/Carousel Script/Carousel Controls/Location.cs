@@ -24,6 +24,7 @@ public class Location : CarouselController<LocationData>
     {
         Debug.Log(data.scene);
         LevelManager.Instance.LoadScene(data.scene, "CrossFade");
+        MusicManager.Instance.PlayMusic(data.scene);
     }
 
 

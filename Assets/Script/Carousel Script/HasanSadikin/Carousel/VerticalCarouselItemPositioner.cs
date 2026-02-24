@@ -42,8 +42,9 @@ namespace HasanSadikin.Carousel
             {
                 return;
             }
-
+#if UNITY_EDITOR
             EditorApplication.delayCall += UpdateSizeDelta;
+#endif
         }
 
         public void SetPosition(RectTransform rectTransform, int index)
@@ -81,8 +82,9 @@ namespace HasanSadikin.Carousel
 #endif
                 }
             }
-
+#if UNITY_EDITOR
             EditorApplication.delayCall -= UpdateSizeDelta;
+#endif
         }
     }
 }

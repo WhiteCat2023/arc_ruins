@@ -104,6 +104,7 @@ namespace Bundos.MovingPlatforms
             Vector2 direction = (waypoint - transform.position).normalized;
             rb.linearVelocity = direction * moveSpeed;
         }
+#if UNITY_EDITOR
         private void OnDrawGizmos()
         {
             if (IsSelected() && editing)
@@ -140,7 +141,7 @@ namespace Bundos.MovingPlatforms
         {
             return UnityEditor.Selection.activeGameObject == transform.gameObject;
         }
-
+#endif
         int mod(int x, int m)
         {
             return (x % m + m) % m;

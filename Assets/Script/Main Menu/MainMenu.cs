@@ -7,20 +7,21 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
+
     public AudioMixer audioMixer;
 
     public Slider musicSlider;
     public Slider sfxSlider;
     private void Start()
     {
-        LoadVolume();
         MusicManager.Instance.PlayMusic("Menu");
     }
+
+
     public void Play()
     {
         LevelManager.Instance.LoadScene("Map_Selection", "CrossFade");
-        //SceneManager.LoadScene("Game");
-        MusicManager.Instance.PlayMusic("Menu");
+        MusicManager.Instance.PlayMusic("Maps");
     }
 
     public void Quit()
