@@ -26,11 +26,10 @@ public class EntityAnimation : MonoBehaviour
 
     protected virtual void HandleAnim()
     {
-        if (healthManager.isDead)
-        { 
-            animator.SetBool("isDead", healthManager.isDead);
-            return;
-        }
+        animator.SetBool("isDead", healthManager.isDead);
+        if (healthManager.isDead) return;
+  
+
         animator.SetFloat("xVelocity", playerMovement.rb.linearVelocity.x);
         animator.SetFloat("yVelocity", playerMovement.rb.linearVelocity.y);
         animator.SetBool("isGrounded", playerMovement.isGrounded);

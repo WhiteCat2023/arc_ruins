@@ -28,6 +28,9 @@ public class HealthManager : MonoBehaviour
         {
             isDead = true;
             currentHealth = 0;
+
+            if (CompareTag("Player") && RespawnController.Instance != null)
+                RespawnController.Instance.RespawnPlayer(gameObject);
         }
     }
 
@@ -36,5 +39,13 @@ public class HealthManager : MonoBehaviour
         //Debug.Log("Taking damage: " + damage);
         currentHealth -= damage;
         healthbar.SetCurrentHealth(currentHealth);
+    }
+
+    public void ResetHealth()
+    {
+        Debug.Log("Resetting health");
+        currentHealth = maxHealth;
+        healthbar.SetMaxHealth(maxHealth);
+        isDead = false;
     }
 }

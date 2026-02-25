@@ -29,7 +29,7 @@ public class EnemyCombat : EntityCombat
 
     public void DamageEnemy()
     {
-        hitTarget = Physics2D.OverlapCircle(attackOrigin.position, attackRadius, whatIsTarget);
+        //hitTarget = Physics2D.OverlapCircle(attackOrigin.position, attackRadius, whatIsTarget);
         if (hitTarget != null && hitTarget.CompareTag("Player"))
         {
             HealthManager playerHealth = hitTarget.GetComponent<HealthManager>();
