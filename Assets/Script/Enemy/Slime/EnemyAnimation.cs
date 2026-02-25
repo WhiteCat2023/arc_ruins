@@ -1,14 +1,14 @@
 using UnityEngine;
 
-[RequireComponent(typeof(SlimeMovement))]
+[RequireComponent(typeof(Enemy))]
 [RequireComponent(typeof(HealthManager))]
-public class SlimeAnimation : EntityAnimation
+public class EnemyAnimation : EntityAnimation
 {
 
     protected override void Awake()
     {
         if (playerMovement == null)
-            playerMovement = GetComponent<SlimeMovement>();
+            playerMovement = GetComponent<Enemy>();
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
         if (healthManager == null)

@@ -2,17 +2,24 @@ using UnityEngine;
 
 public class EntityAnimationEvents : MonoBehaviour
 {
-    private Entity entity;
-    private EntityCombat playerCombat;
+    protected Entity entity;
+    protected EntityCombat entityCombat;
 
     protected virtual void Awake()
     {
         entity = GetComponentInParent<Entity>();
-        playerCombat = GetComponentInParent<EntityCombat>();
+        entityCombat = GetComponentInParent<EntityCombat>();
     }
 
-    public void DamageEnemy() => playerCombat.DamageEnemies();
-    public void EnableMovementAndJump() => entity.EnableMovementAndJump(true);
-
-    public void DisableMovementAndJump() => entity.EnableMovementAndJump(false);
+    public virtual void DamageEnemy() => entityCombat.DamageEnemies();
+    public void EnableMovementAndJump()
+    {
+        Debug.Log("Enabling movement and jump");
+        entity.EnableMovementAndJump(true);
+    }
+    public void DisableMovementAndJump()
+    {
+        Debug.Log("Disabling movement and jump");
+        entity.EnableMovementAndJump(false);
+    }
 }

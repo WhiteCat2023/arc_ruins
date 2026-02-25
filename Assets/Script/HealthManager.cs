@@ -24,15 +24,16 @@ public class HealthManager : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (currentHealth <= 0)
+        if (currentHealth <= 0 && !isDead)
         {
-            isDead = !isDead;
+            isDead = true;
+            currentHealth = 0;
         }
     }
 
     public void TakeDamage(int damage)
     {
-        Debug.Log("Taking damage: " + damage);
+        //Debug.Log("Taking damage: " + damage);
         currentHealth -= damage;
         healthbar.SetCurrentHealth(currentHealth);
     }

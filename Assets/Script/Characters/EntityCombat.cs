@@ -1,18 +1,27 @@
 using UnityEngine;
 
+[RequireComponent(typeof(EntityAnimation))]
+[RequireComponent(typeof(HealthManager))]
 public class EntityCombat : MonoBehaviour
 {
-    [SerializeField] protected EntityAnimation playerAnimation;
+    [SerializeField] protected EntityAnimation entityAnimation;
 
     [SerializeField] protected Transform attackOrigin;
     [SerializeField] protected float attackRadius = 1f;
     [SerializeField] protected LayerMask whatIsTarget;
 
     protected float cooldownTime = .5f;
-    private float cooldownTimer = 0f;
+    protected float cooldownTimer = 0f;
     [SerializeField] protected Collider2D[] hitTargets;
 
+    private HealthManager healthManager;
 
+    private void Awake()
+    {
+        if (entityAnimation == null)
+            entityAnimation = GetComponent<EntityAnimation>();
+        healthManager = GetComponent<HealthManager>();
+    }
     protected virtual void Update()
     {
         HandleAttack();
@@ -24,9 +33,8 @@ public class EntityCombat : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.U))
             {
-                Debug.Log("Attacking");
-                DamageEnemies();
-                playerAnimation.SetAttackTrigger();
+                //DamageEnemies();
+                entityAnimation.SetAttackTrigger();
                 cooldownTimer = cooldownTime;
             }
         }
@@ -38,11 +46,13 @@ public class EntityCombat : MonoBehaviour
 
     public void DamageEnemies()
     {
+        //Debug.Log("Attacking...");
         hitTargets = Physics2D.OverlapCircleAll(attackOrigin.position, attackRadius, whatIsTarget);
         foreach (Collider2D target in hitTargets)
         {
             if (target.CompareTag("Enemy"))
             {
+                //Debug.Log("Enemy hit: " + target.name);
                 target.GetComponent<HealthManager>().TakeDamage(Random.Range(5, 10));
             }
         }

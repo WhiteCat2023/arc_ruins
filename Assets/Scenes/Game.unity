@@ -23478,7 +23478,7 @@ CapsuleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 459506063}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -23539,7 +23539,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &462099854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -40901,9 +40901,10 @@ GameObject:
   - component: {fileID: 804885527}
   - component: {fileID: 804885528}
   - component: {fileID: 804885529}
+  - component: {fileID: 804885531}
   m_Layer: 10
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -40933,7 +40934,7 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!4 &804885525
 Transform:
@@ -40976,12 +40977,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f2f99b12201c3cd418fa97a2b05c453a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCombat
-  playerAnimation: {fileID: 804885527}
+  entityAnimation: {fileID: 804885527}
   attackOrigin: {fileID: 238593984}
   attackRadius: 3.1
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 128
+  hitTargets: []
 --- !u!114 &804885529
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41020,6 +41022,43 @@ MonoBehaviour:
     m_Bits: 64
   groundCheckDistance: 1
   isGrounded: 0
+--- !u!70 &804885531
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 804885521}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.037147522, y: 0.3528955}
+  m_Size: {x: 0.98291016, y: 2.2629952}
+  m_Direction: 0
 --- !u!1 &806199218
 GameObject:
   m_ObjectHideFlags: 0
@@ -44058,7 +44097,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
+  m_Size: {x: 8.194001, y: 8.192}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
@@ -50700,10 +50739,11 @@ GameObject:
   m_Component:
   - component: {fileID: 1022048916}
   - component: {fileID: 1022048915}
-  - component: {fileID: 1022048914}
   - component: {fileID: 1022048918}
   - component: {fileID: 1022048917}
   - component: {fileID: 1022048919}
+  - component: {fileID: 1022048920}
+  - component: {fileID: 1022048921}
   m_Layer: 7
   m_Name: Slime
   m_TagString: Enemy
@@ -50711,28 +50751,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1022048914
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1022048913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c74b3359790f224caa8f7ca815f11ca, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SlimeMovement
-  rb: {fileID: 1022048915}
-  moveSpeed: 2
-  jumpingForce: 0
-  canMove: 1
-  canJump: 1
-  whatIsGround:
-    serializedVersion: 2
-    m_Bits: 64
-  groundCheckDistance: 1
-  isGrounded: 1
 --- !u!50 &1022048915
 Rigidbody2D:
   serializedVersion: 5
@@ -50818,12 +50836,71 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d77ef7143408f384fbec3bb479969f69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeCombat
-  playerAnimation: {fileID: 1022048917}
+  entityAnimation: {fileID: 1022048917}
   attackOrigin: {fileID: 117822393}
   attackRadius: 2.58
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 1024
+  hitTargets: []
+--- !u!114 &1022048920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022048913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ba33da5464f16c4b817b1f40d613be8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  rb: {fileID: 1022048915}
+  moveSpeed: 2
+  jumpingForce: 0
+  canMove: 1
+  canJump: 0
+  whatIsGround:
+    serializedVersion: 2
+    m_Bits: 64
+  groundCheckDistance: 1
+  isGrounded: 0
+--- !u!58 &1022048921
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1022048913}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.13001251, y: -0.27860188}
+  m_Radius: 0.94576263
 --- !u!1 &1022232658
 GameObject:
   m_ObjectHideFlags: 0
@@ -66742,7 +66819,7 @@ RectTransform:
   m_Father: {fileID: 971251079}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -80714,6 +80791,7 @@ GameObject:
   - component: {fileID: 1732868701}
   - component: {fileID: 1732868702}
   - component: {fileID: 1732868703}
+  - component: {fileID: 1732868704}
   m_Layer: 0
   m_Name: Animator
   m_TagString: Untagged
@@ -80803,7 +80881,7 @@ CircleCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1732868699}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Density: 1
   m_Material: {fileID: 0}
@@ -80854,6 +80932,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1732868704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1732868699}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4796cee90149581479b75a116fd55805, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlimeAnimationEvent
 --- !u!1 &1733109035
 GameObject:
   m_ObjectHideFlags: 0

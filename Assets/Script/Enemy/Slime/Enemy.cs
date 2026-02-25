@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SlimeMovement : Entity
+public class Enemy : Entity
 {
 
     protected override void Update()
@@ -14,5 +14,8 @@ public class SlimeMovement : Entity
     {
         if (canMove)
             rb.linearVelocity = new Vector2(facingDirection * moveSpeed, rb.linearVelocity.y);
+        else
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        
     }
 }

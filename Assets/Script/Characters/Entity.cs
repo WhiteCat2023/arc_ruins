@@ -1,11 +1,14 @@
 using UnityEngine;
 using System.Collections;
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(EntityAnimation))]
+[RequireComponent(typeof(HealthManager))]
 public class Entity : MonoBehaviour
 {
     public Rigidbody2D rb;
     private EntityAnimation playerAnimation;
     private Rigidbody2D platform;
+    private HealthManager healthManager;
 
     [Header("Player Details")]
     [SerializeField] protected float moveSpeed = 8f;
@@ -33,10 +36,16 @@ public class Entity : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         playerAnimation = GetComponent<EntityAnimation>();
+        healthManager = GetComponent<HealthManager>();
     }
 
     protected virtual void Update()
-    { 
+    {
+        if (healthManager != null && healthManager.isDead)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
         HandleInput();
         HandleMovement();
         HandleCollision();
@@ -59,10 +68,16 @@ public class Entity : MonoBehaviour
             else
                 rb.linearVelocity = new Vector2(xInput * moveSpeed, rb.linearVelocity.y);
         }
+        else
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+        }
     }
 
     private void HandleInput()
     {
+        if (!canMove) return;
+ 
         xInput = Input.GetAxisRaw("Horizontal");
 
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
