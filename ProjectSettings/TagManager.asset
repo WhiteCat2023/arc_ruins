@@ -43,29 +43,23 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: BackgroundLayer-3
+  - name: BackgroundLayer-2
     uniqueID: 1551842735
     locked: 0
-  - name: BackgroundLayer-2
+  - name: BackgroundLayer-1
     uniqueID: 82155673
     locked: 0
-  - name: BackgroundLayer-1
+  - name: BackgroundLayer-0
     uniqueID: 2959067509
-    locked: 0
-  - name: BackgroundProps
-    uniqueID: 3279784057
-    locked: 0
-  - name: Background
-    uniqueID: 4235107699
     locked: 0
   - name: Character
     uniqueID: 88127491
     locked: 0
+  - name: water
+    uniqueID: 533518433
+    locked: 0
   - name: Ground
     uniqueID: 123393287
-    locked: 0
-  - name: Filler
-    uniqueID: 664626225
     locked: 0
   - name: BackgroundLayer1
     uniqueID: 626617115

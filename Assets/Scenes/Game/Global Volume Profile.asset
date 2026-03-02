@@ -24,7 +24,7 @@ MonoBehaviour:
     m_Value: 8
   scatter:
     m_OverrideState: 1
-    m_Value: 0.15
+    m_Value: 0.099
   clamp:
     m_OverrideState: 0
     m_Value: 65472
@@ -86,7 +86,7 @@ MonoBehaviour:
     m_Value: {x: 0.5, y: 0.4}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.25
+    m_Value: 0.264
   smoothness:
     m_OverrideState: 1
     m_Value: 1

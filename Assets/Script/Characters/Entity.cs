@@ -8,7 +8,7 @@ public class Entity : MonoBehaviour
     public Rigidbody2D rb;
     private EntityAnimation playerAnimation;
     private Rigidbody2D platform;
-    private HealthManager healthManager;
+    protected HealthManager healthManager;
 
     [Header("Player Details")]
     [SerializeField] protected float moveSpeed = 8f;
