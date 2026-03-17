@@ -10,4 +10,6 @@ public class EnemyAnimationEvent : EntityAnimationEvents
     }
 
     public override void DamageEnemy() => enemyCombat.DamageEnemy();
+
+    public override void HandleShooting() => enemyCombat.HandleShooting();
 }

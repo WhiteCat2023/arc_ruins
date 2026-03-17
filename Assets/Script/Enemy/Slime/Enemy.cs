@@ -21,10 +21,19 @@ public class Enemy : Entity
     [SerializeField] private float destroyDelay = 1.5f;
     private bool isDestroying;
 
+    [Header("Range Settings")]
+    [SerializeField] private bool isRanged;
+    [SerializeField] private float preferredDistance = 4f;
+    [SerializeField] private float retreatSpeed = 4f;
+    private bool isRetreating;
+
+    private EnemyCombat combatSystem;
 
     private void Start()
     {
         startPosition = transform.position;
+
+        combatSystem = GetComponent<EnemyCombat>();
     }
 
     protected override void Update()
@@ -101,22 +110,61 @@ public class Enemy : Entity
 
         if (isChasing && playerTarget != null)
             ChasePlayer();
-        else if (isReturning)
-            ReturnToPatrol();
         else
-            Patrol();
+        {
+            isRetreating = false;
+            if (isReturning)
+                ReturnToPatrol();
+            else
+                Patrol();
+        }
     }
 
     private void ChasePlayer()
     {
-        float direction = Mathf.Sign(playerTarget.position.x - transform.position.x);
-        rb.linearVelocity = new Vector2(direction * chaseSpeed, rb.linearVelocity.y);
+
+        float distanceToPlayer = Mathf.Abs(playerTarget.position.x - transform.position.x);
+        float directionToPlayer = Mathf.Sign(playerTarget.position.x - transform.position.x);
+
+        bool isCoolingDown = combatSystem != null && combatSystem.IsOnCooldown;
+
+        if (isRanged)
+        {
+            if (distanceToPlayer < preferredDistance)
+            {
+                // Too close — back away
+                isRetreating = true;
+                rb.linearVelocity = new Vector2(-directionToPlayer * retreatSpeed, rb.linearVelocity.y);
+            }
+            else
+            {
+                // At preferred range — hold position
+                isRetreating = false;
+                rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            }
+        }
+        else
+        {
+            //// Melee — run toward the player
+            //isRetreating = false;
+            //rb.linearVelocity = new Vector2(directionToPlayer * chaseSpeed, rb.linearVelocity.y);
+
+            if (isCoolingDown)
+            {
+                isRetreating = true;
+                rb.linearVelocity = new Vector2(-directionToPlayer * retreatSpeed, rb.linearVelocity.y);
+            }
+            else
+            {
+                // Melee — run toward the player
+                isRetreating = false;
+                rb.linearVelocity = new Vector2(directionToPlayer * chaseSpeed, rb.linearVelocity.y);
+            }
+        }
     }
 
     private void Patrol()
     {
-        Debug.Log(gameObject.name + " patrolling | moveSpeed: " + moveSpeed + " | canMove: " + canMove + " | facingDir: " + facingDirection);
-
         if (isIdle)
         {
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
@@ -141,6 +189,46 @@ public class Enemy : Entity
             rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
         }
     }
+
+    protected override void HandleFlip()
+    {
+        //if (isRetreating && playerTarget != null)
+        //{
+        //    // Face toward the player while backing away
+        //    float dirToPlayer = playerTarget.position.x - transform.position.x;
+        //    if (dirToPlayer > 0.01f)
+        //        transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+        //    else if (dirToPlayer < -0.01f)
+        //        transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        //}
+        //else
+        //{
+        //    // Default — face movement direction
+        //    if (rb.linearVelocity.x > 0.01f)
+        //        transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+        //    else if (rb.linearVelocity.x < -0.01f)
+        //        transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+        //}
+
+        if (isRetreating && playerTarget != null)
+        {
+            // Face toward the player while backing away
+            float dirToPlayer = playerTarget.position.x - transform.position.x;
+
+            // Flip to face right if player is on the right, but we are currently facing left
+            if (dirToPlayer > 0.01f && !isFacingRight)
+                Flip();
+            // Flip to face left if player is on the left, but we are currently facing right
+            else if (dirToPlayer < -0.01f && isFacingRight)
+                Flip();
+        }
+        else
+        {
+            // Default — use base Entity logic to face movement direction (which respects spriteReversed)
+            base.HandleFlip();
+        }
+    }
+
 
     public void OnDrawGizmos()
     {

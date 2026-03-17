@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 public class GameMenu : MonoBehaviour
 {
-
+    [SerializeField] private GameObject screenWidgets;
     [SerializeField] private GameObject optionsMenu;
     [SerializeField] private GameObject menu;
     [SerializeField] private GameObject settings;
@@ -13,10 +13,6 @@ public class GameMenu : MonoBehaviour
     public Slider musicSlider;
     public Slider sfxSlider;
 
-    private void Start()
-    {
-        LoadVolume();
-    }
 
     private void Update()
     {
@@ -24,15 +20,28 @@ public class GameMenu : MonoBehaviour
         {
             ToggleMenu();
         }
-        LoadVolume();
+
     }
 
 
     public void ToggleMenu()
     {
-        optionsMenu.SetActive(!optionsMenu.activeSelf);
-            menu.SetActive(!menu.activeSelf);
-            settings.SetActive(!settings.activeSelf);
+        //screenWidgets.SetActive(!screenWidgets.activeSelf);
+        //optionsMenu.SetActive(!optionsMenu.activeSelf);
+        //menu.SetActive(!menu.activeSelf);
+        //settings.SetActive(!settings.activeSelf);
+
+        bool opening = !optionsMenu.activeSelf;
+        screenWidgets.SetActive(!opening);
+        optionsMenu.SetActive(opening);
+
+
+        if (opening)
+        {
+            menu.SetActive(true);
+            settings.SetActive(false);
+        }
+
     }
 
     public void BackToMenu()
@@ -57,6 +66,7 @@ public class GameMenu : MonoBehaviour
         audioMixer.GetFloat("SFX", out float sfxVolume);
         PlayerPrefs.SetFloat("Music", musicVolume);
         PlayerPrefs.SetFloat("SFX", sfxVolume);
+        CloseSettings();
 
     }
 
@@ -65,5 +75,17 @@ public class GameMenu : MonoBehaviour
         musicSlider.value = PlayerPrefs.GetFloat("Music");
         sfxSlider.value = PlayerPrefs.GetFloat("SFX");
 
+    }
+
+    public void OpenSettings()
+    {
+        menu.SetActive(false);
+        settings.SetActive(true);
+    }
+
+    public void CloseSettings()
+    {
+        menu.SetActive(true);
+        settings.SetActive(false);
     }
 }

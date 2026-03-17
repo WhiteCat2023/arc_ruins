@@ -1,5 +1,5 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(EntityAnimation))]
 [RequireComponent(typeof(HealthManager))]
@@ -10,14 +10,18 @@ public class Entity : MonoBehaviour
     private Rigidbody2D platform;
     protected HealthManager healthManager;
 
+
     [Header("Player Details")]
     [SerializeField] protected float moveSpeed = 8f;
     [SerializeField] private float jumpingForce = 16f;
     public bool canMove = true;
     public bool canJump = true;
-    protected int facingDirection = 1; 
+    protected int facingDirection = 1;
     private float xInput;
-    private bool isFacingRight = true;
+    protected bool isFacingRight = true;
+    [SerializeField] private bool spriteReversed = false;
+
+
 
     [Header("Collision Details")]
 
@@ -37,6 +41,13 @@ public class Entity : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         playerAnimation = GetComponent<EntityAnimation>();
         healthManager = GetComponent<HealthManager>();
+
+
+        if (spriteReversed)
+        {
+            isFacingRight = false;
+            facingDirection = -1;
+        }
     }
 
     protected virtual void Update()
@@ -77,7 +88,7 @@ public class Entity : MonoBehaviour
     private void HandleInput()
     {
         if (!canMove) return;
- 
+
         xInput = Input.GetAxisRaw("Horizontal");
 
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
@@ -88,10 +99,12 @@ public class Entity : MonoBehaviour
 
     protected virtual void HandleFlip()
     {
-        if (rb.linearVelocity.x > 0 && isFacingRight == false)
+
+        if (rb.linearVelocity.x > 0 && !isFacingRight)
             Flip();
-        else if (rb.linearVelocity.x < 0 && isFacingRight == true)
+        else if (rb.linearVelocity.x < 0 && isFacingRight)
             Flip();
+
     }
 
     private void Jump()
@@ -100,7 +113,7 @@ public class Entity : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingForce);
     }
 
-    private void Flip()
+    protected virtual void Flip()
     {
         transform.Rotate(0f, 180f, 0f);
         isFacingRight = !isFacingRight;

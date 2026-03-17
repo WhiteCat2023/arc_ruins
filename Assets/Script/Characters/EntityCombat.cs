@@ -10,11 +10,11 @@ public class EntityCombat : MonoBehaviour
     [SerializeField] protected float attackRadius = 1f;
     [SerializeField] protected LayerMask whatIsTarget;
 
-    protected float cooldownTime = .5f;
+    [SerializeField] protected float cooldownTime = .5f;
     protected float cooldownTimer = 0f;
     [SerializeField] protected Collider2D[] hitTargets;
 
-    private HealthManager healthManager;
+    protected HealthManager healthManager;
 
     private void Awake()
     {

@@ -22,4 +22,6 @@ public class EntityAnimationEvents : MonoBehaviour
         Debug.Log("Disabling movement and jump");
         entity.EnableMovementAndJump(false);
     }
+
+    public virtual void HandleShooting() => Debug.Log("Shooting");
 }
