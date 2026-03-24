@@ -186,9 +186,11 @@ public class Enemy : Entity
         {
             isIdle = true;
             idleTimer = idleTime;
-            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+
         }
     }
+
+
 
     protected override void HandleFlip()
     {
@@ -224,9 +226,17 @@ public class Enemy : Entity
         }
         else
         {
-            // Default — use base Entity logic to face movement direction (which respects spriteReversed)
-            base.HandleFlip();
+            // Default — face movement direction
+            if (rb.linearVelocity.x > 0.01f)
+                transform.rotation = Quaternion.Euler(0f, 0f, 0f);
+            else if (rb.linearVelocity.x < -0.01f)
+                transform.rotation = Quaternion.Euler(0f, 180f, 0f);
         }
+        //else
+        //{
+        //    // Default — use base Entity logic to face movement direction (which respects spriteReversed)
+        //    base.HandleFlip();
+        //}
     }
 
 
