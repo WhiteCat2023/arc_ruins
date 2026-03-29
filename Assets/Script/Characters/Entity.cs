@@ -36,12 +36,11 @@ public class Entity : MonoBehaviour
     private float dashCooldownTimer;
     private bool isDashing;
 
-    private void Awake()
+    protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         playerAnimation = GetComponent<EntityAnimation>();
         healthManager = GetComponent<HealthManager>();
-
 
         if (spriteReversed)
         {
@@ -52,8 +51,10 @@ public class Entity : MonoBehaviour
 
     protected virtual void Update()
     {
+
         if (healthManager != null && healthManager.isDead)
         {
+
             rb.linearVelocity = Vector2.zero;
             return;
         }
@@ -89,6 +90,13 @@ public class Entity : MonoBehaviour
     {
         if (!canMove) return;
 
+
+        if (DialogueManager.Instance.isDialogueActive)
+        {
+            xInput = 0;
+            return;
+        }
+
         xInput = Input.GetAxisRaw("Horizontal");
 
         if (Input.GetKeyDown(KeyCode.Space) && isGrounded)
@@ -110,7 +118,11 @@ public class Entity : MonoBehaviour
     private void Jump()
     {
         if (isGrounded && canJump)
+        {
+            SoundManager.Instance.PlaySound3D("Jump", transform.position);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingForce);
+        }
+            
     }
 
     protected virtual void Flip()

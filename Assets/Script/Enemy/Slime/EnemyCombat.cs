@@ -26,6 +26,7 @@ public class EnemyCombat : EntityCombat
     {
         if (isPlayerDetected && cooldownTimer <= 0f)
         {
+            SoundManager.Instance.PlaySound3D("KnifeSlash3D", transform.position);
             entityAnimation.SetAttackTrigger();
 
             cooldownTimer = cooldownTime;
@@ -52,6 +53,7 @@ public class EnemyCombat : EntityCombat
     {
         if (hitTarget != null && hitTarget.CompareTag("Player"))
         {
+            SoundManager.Instance.PlaySound3D("GamerSlash3D", hitTarget.transform.position);
             HealthManager playerHealth = hitTarget.GetComponent<HealthManager>();
             if (!playerHealth.isDead)
             {

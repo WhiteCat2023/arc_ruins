@@ -33,7 +33,7 @@ public class EntityCombat : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.U))
             {
-                //DamageEnemies();
+                SoundManager.Instance.PlaySound3D("KnifeSlash3D", transform.position);
                 entityAnimation.SetAttackTrigger();
                 cooldownTimer = cooldownTime;
             }
@@ -53,7 +53,9 @@ public class EntityCombat : MonoBehaviour
             if (target.CompareTag("Enemy"))
             {
                 //Debug.Log("Enemy hit: " + target.name);
+                SoundManager.Instance.PlaySound3D("GamerSlash3D", target.transform.position);
                 target.GetComponent<HealthManager>().TakeDamage(Random.Range(5, 10));
+
             }
         }
     }

@@ -6,9 +6,7 @@ public class Collector : MonoBehaviour
     {
         ICollectible collectible = collision.GetComponent<ICollectible>();
 
-        if(collectible != null)
-        {
-            collectible.Collect();
-        }
+        if (collectible != null) collectible.Collect();
+        
     }
 }

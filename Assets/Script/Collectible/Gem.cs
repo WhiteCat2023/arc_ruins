@@ -12,9 +12,9 @@ public class Gem : MonoBehaviour, ICollectible
     {
         OnGemCollected?.Invoke();
 
-		// This is where you can play sounds or spawn particles
+        // This is where you can play sounds or spawn particles
         //Instantiate(collectParticle, transform.position, Quaternion.identity);
-
+        SoundManager.Instance.PlaySound3D("Collect", transform.position);
         Debug.Log("Gem collected!");
         Destroy(gameObject);
     }

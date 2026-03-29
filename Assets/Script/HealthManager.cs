@@ -39,6 +39,7 @@ public class HealthManager : MonoBehaviour
     {
         if (currentHealth <= 0 && !isDead)
         {
+            SoundManager.Instance.PlaySound3D("Dead", transform.position);
             isDead = true;
             currentHealth = 0;
             if (damageFeedbackCoroutine != null)

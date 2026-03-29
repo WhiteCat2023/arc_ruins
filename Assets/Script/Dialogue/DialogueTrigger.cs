@@ -43,12 +43,11 @@ public class DialogueTrigger : MonoBehaviour
 
     IEnumerator DelayCollision()
     {
+
+        while (DialogueManager.Instance.isDialogueActive)
+            yield return new WaitForEndOfFrame();
+
         gameObject.layer = LayerMask.NameToLayer("Enemy");
-
-        yield return new WaitForSeconds(3f);
-
-        gameObject.layer = LayerMask.NameToLayer("Default");
-
 
     }
 }

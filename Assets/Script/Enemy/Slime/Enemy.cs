@@ -10,9 +10,9 @@ public class Enemy : Entity
     private bool isIdle;
 
     [Header("Detection Settings")]
-    [SerializeField] private float detectionRange = 6f;
+    [SerializeField] protected float detectionRange = 6f;
     [SerializeField] private float chaseSpeed = 5f;
-    [SerializeField] private LayerMask playerLayer;
+    [SerializeField] protected LayerMask playerLayer;
     private Transform playerTarget;
     private bool isChasing;
     private bool isReturning;
